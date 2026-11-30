@@ -6,6 +6,8 @@
 <title>CarbonSetu · CBAM readiness copilot for Indian MSME exporters</title>
 <meta name="description" content="Agentic AI that turns an MSME's bills into verified CBAM embedded-emission reports, liability forecasts and a decarbonisation plan.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f3d2e'/><path d='M6 20h20M9 20c0-6 3-10 7-10s7 4 7 10' stroke='%23f5a524' stroke-width='3' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,6 +28,11 @@
     <p class="eyebrow" data-i18n="eyebrow">EU CBAM definitive phase is live since 1 Jan 2026</p>
     <h1 data-i18n="h1">From electricity bills to a verified CBAM report in minutes, not months.</h1>
     <p class="lede" data-i18n="lede">Indian steel, aluminium and fertiliser MSMEs that cannot prove their embedded emissions get billed on the EU's punitive default values. CarbonSetu's agents read the documents a factory already has, compute product-level embedded emissions with the EU methodology, forecast the CBAM bill to 2034 and plan the cheapest way to cut it.</p>
+    <div class="cta">
+      <button id="heroRun" class="primary big">Run the live demo <span aria-hidden="true">→</span></button>
+      <a class="ghost big" href="demo.mp4" target="_blank" rel="noopener">▶ Watch 60-second video</a>
+    </div>
+    <div class="trust"><span>EU 2023/1773 method</span><span>IPCC 2006 factors</span><span>CEA India grid</span><span>Claude AI agents</span></div>
   </div>
   <div class="hero-viz">
     <svg id="agentGraph" viewBox="0 0 540 360" role="img" aria-label="CarbonSetu agent network"></svg>
@@ -37,15 +44,22 @@
   </div>
 </section>
 
+<section class="how" aria-label="How it works">
+  <div><i>01</i><b>Upload paperwork</b><span>Power bills, fuel invoices, production registers</span></div>
+  <div><i>02</i><b>Agents verify</b><span>Claude extracts, the engine validates and calculates</span></div>
+  <div><i>03</i><b>See the CBAM bill</b><span>Defaults vs actuals, 2026 to 2034, in € and ₹</span></div>
+  <div><i>04</i><b>Cut, finance, prove</b><span>Costed plan, green loan, sealed carbon passport</span></div>
+</section>
+
 <section id="ingest" class="panel">
   <div class="panel-head">
     <h2 data-i18n="s1">1 · Ingest documents</h2>
     <p>Paste or upload bills, invoices and production logs (text, CSV or OCR output). Or load a sample factory.</p>
   </div>
   <div class="samples">
-    <button data-sample="ludhiana" class="chip">Induction-furnace steel billets · Ludhiana</button>
-    <button data-sample="raipur" class="chip">Coal-DRI + rolling mill · Raipur</button>
-    <button data-sample="angul" class="chip">Aluminium extrusions · Odisha</button>
+    <button data-sample="ludhiana" class="chip sample"><span class="s-ic">🔥</span><span><b>Induction-furnace billets</b><small>Ludhiana, Punjab · 30,000 t/yr · 9,000 t to EU</small></span></button>
+    <button data-sample="raipur" class="chip sample"><span class="s-ic">🏭</span><span><b>Coal-DRI + TMT rolling mill</b><small>Raipur, Chhattisgarh · 55,000 t/yr · 6,000 t to EU</small></span></button>
+    <button data-sample="angul" class="chip sample"><span class="s-ic">⚡</span><span><b>Aluminium extrusions</b><small>Angul, Odisha · 13,000 t/yr · 3,500 t to EU</small></span></button>
   </div>
   <div class="ingest-grid">
     <div>
@@ -58,6 +72,7 @@
     </div>
     <div>
       <label class="lbl">Agent trace</label>
+      <div class="term-bar"><i></i><i></i><i></i><span>carbonsetu · agents</span></div>
       <ol id="trace" class="trace"><li class="muted">Agents idle. Load a sample or paste documents, then press Run agents.</li></ol>
     </div>
   </div>

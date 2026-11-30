@@ -201,3 +201,15 @@
   document.querySelectorAll(".ask-chips button").forEach((b) => b.addEventListener("click", () => ask(b.textContent)));
   window.__csAsk = ask;
 })();
+
+// ---------- Polish: hero CTA, scroll reveal, active nav ----------
+(() => {
+  const run = document.getElementById("heroRun");
+  if (run) run.addEventListener("click", () => document.querySelector('[data-sample="ludhiana"]').click());
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 });
+  document.querySelectorAll(".panel, .how > div").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+  new MutationObserver(() => document.querySelectorAll(".panel.reveal:not(.in)").forEach((el) => { if (!el.classList.contains("hidden")) io.observe(el); })).observe(document.querySelector("main"), { subtree: true, attributes: true, attributeFilter: ["class"] });
+  const links = [...document.querySelectorAll("nav a[href^='#']")];
+  const spy = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll("section[id]").forEach((s) => spy.observe(s));
+})();
