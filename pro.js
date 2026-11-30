@@ -192,7 +192,7 @@
       } catch {}
     }
     if (!answer) { answer = localAnswer(q, c); $("#askMode").textContent = "offline advisor"; }
-    bot.classList.remove("typing"); bot.textContent = answer;
+    bot.classList.remove("typing"); bot.innerHTML = esc(answer).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/^#+\s*/gm, "").replace(/\n/g, "<br>");
     log.scrollTop = log.scrollHeight;
   }
   $("#askBtn").addEventListener("click", () => { $("#askPanel").hidden = !$("#askPanel").hidden; if (!$("#askPanel").hidden) $("#askIn").focus(); });
