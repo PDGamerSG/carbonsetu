@@ -156,7 +156,7 @@ set_title(s, "Brief about the Prototype")
 text(s, 0.4, 1.42, 4.95, 0.5, [[("CarbonSetu", {"bold": True, "size": 20, "color": FOREST}), ("  ·  Climate & Clean Energy", {"size": 12, "color": MUTED})]])
 text(s, 0.4, 1.9, 4.95, 2.2, [
     "Since 1 January 2026 the EU charges a carbon price on imported steel, aluminium, fertilisers and cement (CBAM). An exporter that cannot prove its emissions is billed on the EU's default values, which carry a penalty mark-up.",
-    "CarbonSetu is a multi-agent copilot that reads the documents an MSME already has (power bills, fuel invoices, production registers), computes product-level embedded emissions with the EU method, forecasts the CBAM bill to 2034, plans the cheapest cuts and writes a verifier-ready report.",
+    "CarbonSetu is a ten-agent copilot that reads the documents an MSME already has (power bills, fuel invoices, production registers), computes product-level embedded emissions with the EU method, forecasts the CBAM bill to 2034, plans the cheapest cuts, turns them into a bankable green-loan pack and writes a verifier-ready report.",
 ], size=11, spacing=6)
 pic(s, f"{SHOTS}/01-hero.png", 5.55, 1.45, w=4.05)
 for i, (big, small) in enumerate([("71%", "lower CBAM obligation than EU default (Ludhiana billets unit)"), ("€1.15M", "CBAM cost avoided per year for one 30,000 t/yr MSME"), ("< 5 s", "from raw bills to a CBAM emissions communication")]):
@@ -198,25 +198,28 @@ text(s, 0.55, 4.6, 8.95, 0.6, [[("Market: ", {"bold": True, "color": SAFFRON}), 
 s = S[3]
 set_title(s, "Features offered by the solution")
 feats = [
-    ("Bill-to-data extraction", "LLM agent reads power bills, fuel invoices and registers (text, CSV, OCR output) into normalised line items. Rule engine fallback works offline."),
-    ("Validation agent", "Checks specific power (kWh/t), metallic yield and exports vs production before anything is calculated."),
-    ("CBAM calculation engine", "Direct, precursor and indirect emissions per tonne by CN code, with IPCC, CEA and EU factors and full source trail."),
-    ("2026–2034 cost forecast", "CBAM cost on default values vs verified actuals vs the plan, year by year, with the free-allocation phase-out."),
-    ("Decarbonisation planner", "Levers tailored to each plant, with CO₂ abated, capex (₹ Cr), opex change and payback."),
-    ("Verifier-ready report", "Supplier emissions communication as JSON and CSV, each figure linked to the evidence line it came from."),
+    ("Bill-to-data extraction", "LLM agent turns bills, invoices and registers into line items; rule engine fallback."),
+    ("Validation + confidence", "kWh/t, metallic yield and export checks, scored as data confidence."),
+    ("CBAM calculation engine", "Direct, precursor and indirect tCO₂e per tonne by CN code, with source trail."),
+    ("2026–2034 cost forecast", "Default values vs verified actuals vs plan, with price and pass-back sliders."),
+    ("Decarbonisation planner", "Six levers tailored to the plant: CO₂ abated, ₹ capex, opex change, payback."),
+    ("Green-loan pack", "Loan size, debt service, cover ratio and eligibility checks for banks and SIDBI."),
+    ("India CCTS readiness", "Intensity vs target, certificates to buy or Carbon Credit Certificates earned."),
+    ("Supplier data requests", "Letters asking DRI, pig-iron and ingot suppliers for actual emissions."),
+    ("Verifier-ready report, Hindi UI", "CBAM communication in JSON/CSV with evidence; interface in Hindi."),
 ]
 for i, (h, d) in enumerate(feats):
     col, row = i % 3, i // 3
-    x, y = 0.4 + col * 3.1, 1.48 + row * 1.9
-    box(s, x, y, 2.95, 1.75, fill=TINT)
-    badge(s, x + 0.15, y + 0.15, str(i + 1), fill=FOREST if i % 2 == 0 else LEAF)
-    text(s, x + 0.6, y + 0.15, 2.3, 0.36, h, size=12, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, x + 0.15, y + 0.6, 2.68, 1.1, d, size=9.5, color=INK)
+    x, y = 0.4 + col * 3.1, 1.45 + row * 1.27
+    box(s, x, y, 2.95, 1.17, fill=TINT)
+    badge(s, x + 0.12, y + 0.12, str(i + 1), fill=FOREST if i % 2 == 0 else LEAF, d=0.32, size=11)
+    text(s, x + 0.52, y + 0.1, 2.38, 0.36, h, size=11, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, x + 0.12, y + 0.5, 2.72, 0.65, d, size=9, color=INK)
 
 # ---------------- Slide 5: process flow ----------------
 s = S[4]
 set_title(s, "Process flow: the agent pipeline")
-steps = [("Upload", "bills, invoices, registers"), ("Intake", "split into documents"), ("Extract", "LLM or rules"), ("Classify", "CN code, CBAM scope"), ("Validate", "kWh/t, yield, exports"), ("Calculate", "tCO₂e per tonne"), ("Forecast", "€ 2026–2034"), ("Advise", "levers, ₹ capex, payback"), ("Report", "JSON / CSV + evidence")]
+steps = [("Upload", "bills, invoices, registers"), ("Intake", "split into documents"), ("Extract", "LLM or rules"), ("Classify", "CN code, CBAM scope"), ("Validate", "kWh/t, yield, exports"), ("Calculate", "tCO₂e per tonne"), ("Forecast", "€ 2026–2034"), ("Advise", "levers, loan pack, CCTS"), ("Report", "JSON/CSV, supplier letters")]
 bw, gap = 0.86, 0.17
 for i, (h, d) in enumerate(steps):
     x = 0.4 + i * (bw + gap)
@@ -243,9 +246,9 @@ for i, (h, d) in enumerate(users):
 s = S[5]
 set_title(s, "User journey in the working prototype")
 crop_pic(s, f"{SHOTS}/02-agents.png", 0.4, 1.5, 4.5, 2.81)
-crop_pic(s, f"{SHOTS}/05-report.png", 5.1, 1.5, 4.5, 2.81)
+crop_pic(s, f"{SHOTS}/04-planner.png", 5.1, 1.5, 4.5, 2.81)
 text(s, 0.4, 4.4, 4.5, 0.8, [[("1 · Ingest + agent trace. ", {"bold": True}), ("Load a sample factory or paste bills; each agent logs what it read, checked and computed.", {})]], size=10)
-text(s, 5.1, 4.4, 4.5, 0.8, [[("4 · CBAM emissions communication. ", {"bold": True}), ("Supplier-to-importer package with source streams, factors and evidence; download JSON or CSV.", {})]], size=10)
+text(s, 5.1, 4.4, 4.5, 0.8, [[("3 · Decarbonisation planner. ", {"bold": True}), ("Six levers; intensity −45%, 19,110 tCO₂ a year abated, payback under a year for the sample unit.", {})]], size=10)
 
 # ---------------- Slide 7: architecture ----------------
 s = S[6]
@@ -260,9 +263,9 @@ def layer(y, h, title, fill, items, item_fill=WHITE, tcolor=WHITE):
         box(s, x, y + 0.1, iw, h - 0.2, fill=item_fill)
         text(s, x + 0.05, y + 0.1, iw - 0.1, h - 0.2, it, size=8.5, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 layer(1.45, 0.72, "Channels", FOREST, ["Web app (any browser)", "File upload: text, CSV, OCR output", "Planned: WhatsApp photos + Hindi voice notes"])
-layer(2.25, 0.86, "Agent layer", LEAF, ["Intake", "Extraction\n(Claude API via /api/agent)", "Classification\n+ Validation", "Calculation", "Compliance\nforecast", "Advisor\n+ Report"])
+layer(2.25, 0.86, "Agent layer", LEAF, ["Intake", "Extraction\n(Claude API)", "Classify\n+ Validate", "Calculate", "Compliance\nforecast", "Advisor\n+ Finance", "Supplier\n+ Report"])
 layer(3.19, 0.72, "Knowledge", RGBColor(0x3E, 0x5C, 0x50), ["IPCC 2006 fuel factors", "CEA grid factor (India)", "EU CBAM method + CN params", "Indian tariffs and capex"])
-layer(3.99, 0.72, "Outputs", SAFFRON, ["CBAM emissions communication (JSON/CSV)", "2026–2034 € forecast", "Costed decarbonisation plan"], tcolor=INK)
+layer(3.99, 0.72, "Outputs", SAFFRON, ["CBAM communication (JSON/CSV)", "2026–2034 € forecast", "Costed plan + green-loan pack", "CCTS position, supplier letters"], tcolor=INK)
 text(s, 0.4, 4.8, 9.2, 0.42, "Hosting: Vercel (static front end + Node.js serverless function), custom domain. The LLM never produces a number on its own: it normalises documents, and the deterministic engine calculates.", size=9, color=MUTED)
 
 # ---------------- Slide 8: technologies ----------------
@@ -318,9 +321,9 @@ text(s, 6.35, 1.6, 3.1, 3.2, [
 s = S[9]
 set_title(s, "Snapshots of the prototype")
 crop_pic(s, f"{SHOTS}/03-emissions.png", 0.4, 1.45, 4.5, 2.81)
-crop_pic(s, f"{SHOTS}/04-planner.png", 5.1, 1.45, 4.5, 2.81)
+crop_pic(s, f"{SHOTS}/06-finance.png", 5.1, 1.45, 4.5, 2.81)
 text(s, 0.4, 4.35, 4.5, 0.85, [[("2 · Embedded emissions & CBAM exposure. ", {"bold": True}), ("Source-line ledger, breakdown vs EU default, € forecast 2026–2034.", {})]], size=10)
-text(s, 5.1, 4.35, 4.5, 0.85, [[("3 · Decarbonisation planner. ", {"bold": True}), ("Six levers; intensity −45%, 19,110 tCO₂ a year abated, payback under a year for the sample unit.", {})]], size=10)
+text(s, 5.1, 4.35, 4.5, 0.85, [[("4 · Green finance & India CCTS. ", {"bold": True}), ("₹1.49 Cr green loan at 9.4x debt cover; 17,471 carbon credits a year with the plan (illustrative prices).", {})]], size=10)
 
 # ---------------- Slide 11: performance ----------------
 s = S[10]
@@ -346,7 +349,7 @@ for r, row in enumerate(rows):
         f.color.rgb = WHITE if r == 0 else INK
         cell.fill.solid()
         cell.fill.fore_color.rgb = FOREST if r == 0 else WHITE
-stats = [("< 5 s", "bills to report, full 8-agent run in the browser"), ("100%", "of figures traceable to a source line and factor"), ("3 / 3", "sample plants pass validation checks (kWh/t, yield)"), ("~45 KB", "total app size; works on low-end devices")]
+stats = [("< 5 s", "bills to report, full 10-agent run in the browser"), ("100%", "of figures traceable to a source line and factor"), ("3 / 3", "sample plants pass validation checks (kWh/t, yield)"), ("~45 KB", "total app size; works on low-end devices")]
 for i, (big, small) in enumerate(stats):
     x = 0.4 + i * 2.32
     box(s, x, 3.2, 2.2, 1.2, fill=TINT)
@@ -389,8 +392,8 @@ s = S[13]
 set_title(s, "Fit with BUILD 2036")
 fit = [("Climate & Clean Energy", "Cuts real tonnes: 19,110 tCO₂ a year at one sample plant, by making the cheapest abatement visible and financeable."),
        ("Manufacturing Renaissance", "Keeps Indian MSME metal exports competitive in the EU as CBAM reaches full cost by 2034."),
-       ("Rise of New India", "Built for Tier-2 industrial clusters, Indian data and Indian costs; aims for Indic-language channels next."),
-       ("Applied AI & agents", "Eight cooperating agents, with an LLM where language is messy and a deterministic engine where money is at stake.")]
+       ("Rise of New India", "Built for Tier-2 industrial clusters, Indian data, ₹ costs and India's CCTS; Hindi interface today, Indic voice next."),
+       ("Applied AI & agents", "Ten cooperating agents, with an LLM where language is messy and a deterministic engine where money is at stake.")]
 for i, (h, d) in enumerate(fit):
     col, row = i % 2, i // 2
     x, y = 0.4 + col * 4.65, 1.48 + row * 1.42
