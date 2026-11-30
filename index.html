@@ -15,16 +15,17 @@
     <div><b>CarbonSetu</b><span>CBAM readiness copilot for Indian MSME exporters</span></div>
   </div>
   <nav>
-    <a href="#ingest">1 · Ingest</a><a href="#results">2 · Emissions</a><a href="#plan">3 · Decarbonise</a><a href="#report">4 · Report</a>
+    <a href="#ingest" data-i18n="nav1">1 · Ingest</a><a href="#results" data-i18n="nav2">2 · Emissions</a><a href="#plan" data-i18n="nav3">3 · Decarbonise</a><a href="#finance" data-i18n="nav5">4 · Finance</a><a href="#report" data-i18n="nav4">5 · Report</a>
+    <button id="lang" class="lang" aria-label="Switch language">हिंदी</button>
   </nav>
 </header>
 
 <main>
 <section class="hero">
   <div>
-    <p class="eyebrow">EU CBAM definitive phase is live since 1 Jan 2026</p>
-    <h1>From electricity bills to a verified CBAM report in minutes, not months.</h1>
-    <p class="lede">Indian steel, aluminium and fertiliser MSMEs that cannot prove their embedded emissions get billed on the EU's punitive default values. CarbonSetu's agents read the documents a factory already has, compute product-level embedded emissions with the EU methodology, forecast the CBAM bill to 2034 and plan the cheapest way to cut it.</p>
+    <p class="eyebrow" data-i18n="eyebrow">EU CBAM definitive phase is live since 1 Jan 2026</p>
+    <h1 data-i18n="h1">From electricity bills to a verified CBAM report in minutes, not months.</h1>
+    <p class="lede" data-i18n="lede">Indian steel, aluminium and fertiliser MSMEs that cannot prove their embedded emissions get billed on the EU's punitive default values. CarbonSetu's agents read the documents a factory already has, compute product-level embedded emissions with the EU methodology, forecast the CBAM bill to 2034 and plan the cheapest way to cut it.</p>
   </div>
   <div class="hero-card">
     <div class="kpi"><b id="heroSave">—</b><span>annual CBAM cost avoided by switching from default values to verified actuals (sample unit)</span></div>
@@ -34,7 +35,7 @@
 
 <section id="ingest" class="panel">
   <div class="panel-head">
-    <h2>1 · Ingest documents</h2>
+    <h2 data-i18n="s1">1 · Ingest documents</h2>
     <p>Paste or upload bills, invoices and production logs (text, CSV or OCR output). Or load a sample factory.</p>
   </div>
   <div class="samples">
@@ -48,7 +49,7 @@
       <textarea id="docs" spellcheck="false" placeholder="Paste electricity bills, fuel invoices, production register..."></textarea>
       <div class="row">
         <label class="file"><input id="file" type="file" multiple accept=".txt,.csv,.json,.md"> Upload files</label>
-        <button id="run" class="primary">Run agents</button>
+        <button id="run" class="primary" data-i18n="run">Run agents</button>
       </div>
     </div>
     <div>
@@ -60,8 +61,13 @@
 
 <section id="results" class="panel hidden">
   <div class="panel-head">
-    <h2>2 · Embedded emissions &amp; CBAM exposure</h2>
+    <h2 data-i18n="s2">2 · Embedded emissions &amp; CBAM exposure</h2>
     <p id="resultsSub"></p>
+  </div>
+  <div class="scenario">
+    <label>EU ETS / CBAM certificate price <b id="etsV">€75</b>/t<input id="ets" type="range" min="50" max="150" step="5" value="75"></label>
+    <label>Share of CBAM cost your EU buyer pushes back to you <b id="passV">60%</b><input id="pass" type="range" min="0" max="100" step="5" value="60"></label>
+    <div class="conf" id="conf"></div>
   </div>
   <div class="kpis" id="kpis"></div>
   <div class="two">
@@ -84,7 +90,7 @@
 
 <section id="plan" class="panel hidden">
   <div class="panel-head">
-    <h2>3 · Decarbonisation planner</h2>
+    <h2 data-i18n="s3">3 · Decarbonisation planner</h2>
     <p>Move the levers. The planner recomputes intensity, the 2030 CBAM bill, capex and payback with Indian costs.</p>
   </div>
   <div class="two">
@@ -97,9 +103,20 @@
   </div>
 </section>
 
+<section id="finance" class="panel hidden">
+  <div class="panel-head">
+    <h2 data-i18n="s5">4 · Green finance &amp; India CCTS</h2>
+    <p>The plan becomes a bankable green-loan pack, and the same data positions the plant for India's Carbon Credit Trading Scheme.</p>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Green-loan pack <small>for SIDBI / banks</small></h3><div id="loan"></div></div>
+    <div class="card"><h3>India CCTS readiness <small>intensity incl. grid power</small></h3><div id="ccts"></div></div>
+  </div>
+</section>
+
 <section id="report" class="panel hidden">
   <div class="panel-head">
-    <h2>4 · CBAM emissions communication</h2>
+    <h2 data-i18n="s4">5 · CBAM emissions communication</h2>
     <p>Supplier-to-importer data package in the structure the EU CBAM Registry asks for. Hand it to your EU buyer or a verifier.</p>
   </div>
   <div class="card">
@@ -109,6 +126,10 @@
       <button id="dlCsv">Download CSV</button>
       <button id="print">Print / PDF</button>
     </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Precursor data requests <small>ask suppliers for actual embedded emissions instead of defaults</small></h3>
+    <div id="requests"></div>
   </div>
 </section>
 </main>

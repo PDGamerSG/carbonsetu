@@ -86,3 +86,19 @@ footer { max-width: 1180px; margin: 0 auto; padding: 10px 24px 40px; color: var(
 }
 @media print { .top, #ingest, #plan, .row { display: none; } .panel { break-inside: avoid; } }
 @media (prefers-reduced-motion: reduce) { .trace li { animation: none; } .bar i { transition: none; } }
+
+.lang { margin-left: 18px; padding: 5px 12px; font-size: 13px; border-radius: 999px; }
+.scenario { display: grid; grid-template-columns: 1fr 1fr auto; gap: 18px; align-items: end; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 14px; margin-bottom: 14px; background: #fbfdfc; }
+.scenario label { font-size: 13px; color: var(--muted); display: block; }
+.scenario label b { color: var(--forest); }
+.scenario input { width: 100%; accent-color: var(--forest); }
+.conf { text-align: center; min-width: 150px; }
+.conf b { display: block; font-size: 26px; color: var(--leaf); font-variant-numeric: tabular-nums; }
+.conf span { font-size: 12px; color: var(--muted); }
+.rows { display: grid; gap: 8px; font-size: 13.5px; }
+.rows div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 6px 0; }
+.rows div b { font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin: 8px 6px 0 0; background: #eef6f1; color: var(--forest); font-weight: 600; }
+.tag.warn { background: #fdecec; color: var(--red); }
+.letter { white-space: pre-wrap; background: #fbfdfc; border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 12.5px; line-height: 1.55; margin: 8px 0; }
+@media (max-width: 860px) { .scenario { grid-template-columns: 1fr; } }

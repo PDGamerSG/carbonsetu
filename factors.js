@@ -8,6 +8,8 @@ window.CS = {
   gridEF: 0.716, // tCO2 per MWh, Indian grid weighted average (CEA)
   etsPrice: 75,  // EUR per tCO2, EU ETS reference price used for CBAM certificates
   inrPerEur: 96,
+  cctsCut: 0.045,  // illustrative two-year intensity reduction target under India CCTS
+  cctsPrice: 1500, // illustrative INR per Carbon Credit Certificate (tCO2e)
 
   // Each rule maps a document line to a quantity. Order matters: precursors before fuels,
   // so "coal-based DRI" is read as a precursor and not as coal.

@@ -188,6 +188,8 @@
     trace("<b>Validation agent</b> · plausibility checks");
     const checks = validate(items, meta);
     checks.forEach((c) => trace(c.msg, c.level));
+    const conf = Math.max(40, 100 - 12 * checks.filter((c) => c.level === "warn").length - (meta.cn ? 0 : 10) - (meta.exportEU ? 0 : 10) - (items.length >= 4 ? 0 : 10));
+    trace(`Data confidence ${conf}% · every quantity linked to its source line`, conf >= 80 ? "ok" : "warn");
     await sleep(300);
     trace("<b>Calculation agent</b> · embedded emissions per EU methodology (direct + precursors; indirect reported)");
     const base = compute(items, meta);
@@ -198,13 +200,15 @@
     trace("<b>Advisor agent</b> · ranking abatement levers by cost per tonne CO₂");
     await sleep(250);
     trace("<b>Report agent</b> · drafting the supplier emissions communication", "ok");
-    state = { items, meta, base, lv: {} };
+    state = { items, meta, base, lv: {}, conf };
     LEVERS.forEach((L) => { if (L.needs.some((id) => items.some((i) => i.id === id))) state.lv[L.id] = L.def; });
     renderResults();
     renderLevers();
     renderPlan();
     renderReport();
-    ["#results", "#plan", "#report"].forEach((s) => $(s).classList.remove("hidden"));
+    renderFinance();
+    renderRequests();
+    ["#results", "#plan", "#finance", "#report"].forEach((s) => $(s).classList.remove("hidden"));
     $("#run").disabled = false;
     $("#results").scrollIntoView({ behavior: "smooth" });
   }
@@ -240,10 +244,11 @@
     $("#kpis").innerHTML = [
       ["Chargeable intensity", fmt(base.chargeable, 2) + " t/t", `EU default ${fmt(p.defaultValue, 2)} t/t`],
       ["Full carbon footprint", fmt(base.footprint, 2) + " t/t", `incl. ${fmt(base.indirect, 2)} t/t grid power`],
-      ["CBAM cost 2030 with defaults", eur(def30), `${fmt(ex)} t to the EU`],
+      ["CBAM cost 2030 with defaults", eur(def30), `${crore(def30 * CS.inrPerEur * CS.passThrough)}/yr pushed back to you`],
       ["Saved by verified actuals, 2030", eur(def30 - act30), `${eur(def26 - act26)} a year from 2026 onwards`],
     ].map(([a, b, c]) => `<div class="kpi-card"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join("");
     $("#heroSave").textContent = eur(def30 - act30);
+    $("#conf").innerHTML = `<b>${state.conf}%</b><span>data confidence</span>`;
     $("#heroInt").textContent = fmt(base.chargeable, 2);
     const rows = [
       { label: "Direct (fuels, process)", value: base.direct, color: "#0f3d2e" },
@@ -274,7 +279,7 @@
     $("#levers").querySelectorAll("input").forEach((el) => el.addEventListener("input", (e) => {
       state.lv[e.target.dataset.id] = +e.target.value;
       $("#lvv-" + e.target.dataset.id).textContent = e.target.value + "%";
-      renderPlan(); renderReport();
+      renderPlan(); renderReport(); renderFinance();
     }));
   }
 
@@ -322,12 +327,97 @@
         carbonPricePaidInCountryOfOrigin_EUR_per_t: 0,
       }],
       sourceStreams: base.items.map((i) => ({ source: i.label, quantity: +i.qty.toFixed(3), unit: i.unit, emissionFactor: i.ef, factorSource: i.src, tCO2e: +(i.qty * i.ef).toFixed(1), evidence: i.line })),
-      decarbonisationPlan: after ? { chargeableIntensityAfterPlan: +after.chargeable.toFixed(4), levers: state.lv } : null,
+      decarbonisationPlan: after ? { chargeableIntensityAfterPlan: +after.chargeable.toFixed(4), footprintAfterPlan: +after.footprint.toFixed(4), levers: state.lv } : null,
+      scenario: { cbamCertificatePriceEUR: CS.etsPrice, passBackShare: CS.passThrough || 0.6 },
+      dataConfidence: state.conf,
       verification: { status: "ready for accredited verifier review", note: "Each figure traces to a source line in the uploaded documents." },
     };
     state.report = report;
     $("#reportOut").textContent = JSON.stringify(report, null, 2);
   }
+
+  // ---------- Finance agent: green-loan pack + India CCTS ----------
+  function renderFinance() {
+    const { items, meta, base, lv, after } = state;
+    if (!after) return;
+    const p = base.product, ex = meta.exportEU || 0, prod = meta.produced || 0;
+    const money = leverMoney(lv, items, meta);
+    const cbamSave = (payable(base.chargeable, p, 2030, ex) - payable(after.chargeable, p, 2030, ex)) * CS.inrPerEur * CS.passThrough;
+    const benefit = cbamSave - money.opex;
+    const loan = money.capex * 0.8, r = 0.095 / 12, n = 60;
+    const emi = loan ? (loan * r) / (1 - Math.pow(1 + r, -n)) : 0;
+    const dscr = emi ? benefit / (emi * 12) : Infinity;
+    const abatePct = (1 - after.footprint / base.footprint) * 100;
+    const tags = [
+      [abatePct >= 20, `Abatement ${fmt(abatePct, 0)}% (≥ 20%)`],
+      [money.capex === 0 || money.capex / Math.max(benefit, 1) <= 5, "Payback ≤ 5 years"],
+      [dscr >= 1.25, `Debt service cover ${dscr === Infinity ? "n/a" : fmt(dscr, 2) + "x"}`],
+      [state.conf >= 80, `Data confidence ${state.conf}%`],
+    ];
+    $("#loan").innerHTML = `<div class="rows">
+      <div><span>Capex for selected levers</span><b>${crore(money.capex)}</b></div>
+      <div><span>Green loan (80% of capex, 9.5%, 5 yrs)</span><b>${crore(loan)}</b></div>
+      <div><span>Annual debt service</span><b>${crore(emi * 12)}</b></div>
+      <div><span>Annual benefit (opex saved + CBAM cost avoided at ${fmt(CS.passThrough * 100)}% pass-back)</span><b>${crore(benefit)}</b></div>
+      <div><span>CO₂ abated per year</span><b>${fmt((base.footprint - after.footprint) * prod)} t</b></div></div>` +
+      tags.map(([ok, t]) => `<span class="tag ${ok ? "" : "warn"}">${ok ? "✓" : "!"} ${t}</span>`).join("") +
+      `<p class="note">Pack exports with the report. Eligible for priority-sector and green-lending lines; terms shown are indicative.</p>`;
+    const target = base.footprint * (1 - CS.cctsCut);
+    const gapBase = (target - base.footprint) * prod, gapPlan = (target - after.footprint) * prod;
+    $("#ccts").innerHTML = `<div class="rows">
+      <div><span>Baseline intensity (scope 1 + 2 + precursors)</span><b>${fmt(base.footprint, 3)} t/t</b></div>
+      <div><span>Target intensity, −${fmt(CS.cctsCut * 100, 1)}% (illustrative)</span><b>${fmt(target, 3)} t/t</b></div>
+      <div><span>With the selected plan</span><b>${fmt(after.footprint, 3)} t/t</b></div>
+      <div><span>Without plan: certificates to buy</span><b>${fmt(Math.max(0, -gapBase))}</b></div>
+      <div><span>With plan: Carbon Credit Certificates earned</span><b>${fmt(Math.max(0, gapPlan))}</b></div>
+      <div><span>Value at ₹${fmt(CS.cctsPrice)}/certificate (illustrative)</span><b>${crore(Math.max(0, gapPlan) * CS.cctsPrice)}</b></div></div>
+      <p class="note">CCTS counts grid power, unlike CBAM for steel and aluminium, so green open access pays twice: lower power bills and tradable credits.</p>`;
+  }
+
+  // ---------- Supplier agent: precursor data requests ----------
+  function renderRequests() {
+    const { items, meta, base } = state;
+    const box = $("#requests");
+    box.textContent = "";
+    const pre = items.filter((i) => i.kind === "precursor" && i.ef > 0);
+    if (!pre.length) { box.textContent = "No purchased precursors with embedded emissions found."; return; }
+    pre.forEach((i) => {
+      const t = `Subject: Request for CBAM embedded-emissions data for ${i.label}\n\nDear supplier,\n\nWe purchased about ${fmt(i.qty)} ${i.unit} of ${i.label.toLowerCase()} from you during ${meta.period || "the last reporting year"}. Our finished goods (CN ${meta.cn || "7207"}, ${base.product.name.toLowerCase()}) are exported to the EU and fall under CBAM.\n\nPlease share, for your installation: (1) specific direct embedded emissions in tCO2e per tonne, (2) the production route, (3) the reporting period and (4) the verification status. Without these figures we must use the EU default of about ${fmt(i.ef, 2)} tCO2e/t, which makes your material look worse than it is.\n\nRegards,\n${meta.consumer ? meta.consumer.split(",")[0] : "Procurement team"}`;
+      const wrap = document.createElement("div");
+      const pre = document.createElement("div");
+      pre.className = "letter"; pre.textContent = t;
+      const b = document.createElement("button");
+      b.textContent = "Copy request: " + i.label;
+      b.addEventListener("click", () => { navigator.clipboard && navigator.clipboard.writeText(t); b.textContent = "Copied"; });
+      wrap.append(pre, b);
+      box.appendChild(wrap);
+    });
+  }
+
+  // ---------- Hindi UI ----------
+  const HI = {
+    nav1: "1 · दस्तावेज़", nav2: "2 · उत्सर्जन", nav3: "3 · डीकार्बनाइज़", nav5: "4 · वित्त", nav4: "5 · रिपोर्ट",
+    eyebrow: "EU CBAM का निश्चित चरण 1 जनवरी 2026 से लागू है",
+    h1: "बिजली के बिल से सत्यापित CBAM रिपोर्ट तक, महीनों में नहीं, मिनटों में।",
+    lede: "जो भारतीय स्टील, एल्युमिनियम और उर्वरक MSME अपने उत्सर्जन साबित नहीं कर पाते, उन पर EU के दंडात्मक डिफ़ॉल्ट मान लगते हैं। CarbonSetu के एजेंट फ़ैक्टरी के मौजूदा दस्तावेज़ पढ़ते हैं, EU पद्धति से उत्पाद-स्तर उत्सर्जन निकालते हैं, 2034 तक CBAM लागत का अनुमान लगाते हैं और उसे घटाने की सबसे सस्ती योजना बनाते हैं।",
+    s1: "1 · दस्तावेज़ जोड़ें", run: "एजेंट चलाएँ", s2: "2 · अंतर्निहित उत्सर्जन और CBAM जोखिम", s3: "3 · डीकार्बनाइज़ेशन योजना",
+    s5: "4 · ग्रीन फ़ाइनेंस और भारत CCTS", s4: "5 · CBAM उत्सर्जन विवरण",
+  };
+  const EN = {};
+  document.querySelectorAll("[data-i18n]").forEach((el) => { EN[el.dataset.i18n] = el.textContent; });
+  let lang = "en";
+  $("#lang").addEventListener("click", () => {
+    lang = lang === "en" ? "hi" : "en";
+    const d = lang === "hi" ? HI : EN;
+    document.querySelectorAll("[data-i18n]").forEach((el) => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
+    $("#lang").textContent = lang === "hi" ? "English" : "हिंदी";
+    document.documentElement.lang = lang;
+  });
+
+  // ---------- Scenario controls ----------
+  CS.passThrough = 0.6;
+  $("#ets").addEventListener("input", (e) => { CS.etsPrice = +e.target.value; $("#etsV").textContent = "€" + e.target.value; if (state) { renderResults(); renderPlan(); renderFinance(); renderReport(); } });
+  $("#pass").addEventListener("input", (e) => { CS.passThrough = +e.target.value / 100; $("#passV").textContent = e.target.value + "%"; if (state) { renderResults(); renderFinance(); } });
 
   function download(name, text, type) {
     const a = document.createElement("a");
