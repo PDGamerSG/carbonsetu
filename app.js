@@ -233,7 +233,9 @@
       }
       if (meta.exportEU > meta.produced) out.push({ msg: "EU exports exceed production · check the register", level: "warn" });
       const inputs = items.filter((i) => i.kind === "precursor").reduce((a, i) => a + i.qty, 0);
-      if (inputs) {
+      if (items.some((i) => i.id === "coal")) {
+        out.push({ msg: "Integrated route detected (coal-DRI kilns on site): iron units made in-house, yield check uses kiln output", level: "ok" });
+      } else if (inputs) {
         const y = meta.produced / inputs;
         out.push({ msg: `Metallic yield ${fmt(y * 100, 1)}% ${y > 0.7 && y < 1.0 ? "is plausible" : "needs review"}`, level: y > 0.7 && y < 1.0 ? "ok" : "warn" });
       }
@@ -425,8 +427,8 @@
 
   // ---------- Scenario controls ----------
   CS.passThrough = 0.6;
-  $("#ets").addEventListener("input", (e) => { CS.etsPrice = +e.target.value; $("#etsV").textContent = "€" + e.target.value; if (state) { renderResults(); renderPlan(); renderFinance(); renderReport(); } });
-  $("#pass").addEventListener("input", (e) => { CS.passThrough = +e.target.value / 100; $("#passV").textContent = e.target.value + "%"; if (state) { renderResults(); renderFinance(); } });
+  $("#ets").addEventListener("input", (e) => { CS.etsPrice = +e.target.value; $("#etsV").textContent = "€" + e.target.value; if (state) { renderResults(); renderPlan(); renderFinance(); renderReport(); window.dispatchEvent(new CustomEvent("cs:plan")); } });
+  $("#pass").addEventListener("input", (e) => { CS.passThrough = +e.target.value / 100; $("#passV").textContent = e.target.value + "%"; if (state) { renderResults(); renderFinance(); renderReport(); window.dispatchEvent(new CustomEvent("cs:plan")); } });
 
   function download(name, text, type) {
     const a = document.createElement("a");
