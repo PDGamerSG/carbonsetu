@@ -9,13 +9,17 @@ CarbonSetu reads the documents a factory already has (electricity bills, fuel in
 ## What the prototype does
 
 1. **Ingest.** Paste or upload bills and registers, or load one of three sample factories (induction-furnace billets in Ludhiana, coal-DRI TMT in Raipur, aluminium extrusions in Odisha).
-2. **Agent pipeline.** Intake, extraction, classification, validation, calculation, compliance, advisor and report agents run in sequence, with a live trace.
+2. **Agent pipeline.** Ten agents (intake, extraction, classification, validation, calculation, compliance, advisor, finance, supplier, report) run in sequence, with a live trace and a data-confidence score.
    - Extraction uses an LLM (`/api/agent`) when `ANTHROPIC_API_KEY` is set and falls back to a deterministic rule engine otherwise. Numbers are always computed by the deterministic engine, so every figure traces to a source line.
    - Validation checks specific power (kWh/t), metallic yield and export vs production.
 3. **Embedded emissions.** Direct, precursor and indirect emissions per tonne, following the CBAM methodology (for steel and aluminium only direct and precursor emissions are chargeable; indirect emissions are reported).
 4. **CBAM exposure.** Cost to the EU buyer for every year from 2026 to 2034 with default values vs verified actuals, using the free-allocation phase-out schedule.
 5. **Decarbonisation planner.** Levers tailored to the inputs (scrap share, low-carbon DRI sourcing, biomass co-firing, fuel switch to PNG, efficiency retrofit, green open access) with intensity, CO2 abated, capex, opex and payback.
-6. **Report.** Supplier emissions communication as JSON and CSV with an evidence trail, ready for an accredited verifier.
+6. **Scenario controls.** CBAM certificate price (EUR 50-150/t) and the share of CBAM cost the EU buyer pushes back to the supplier, shown in INR.
+7. **Green finance and India CCTS.** The plan becomes a green-loan pack (loan, debt service, debt service cover, eligibility checks), and the same data shows the plant's position under India's Carbon Credit Trading Scheme.
+8. **Supplier data requests.** Ready-to-send letters asking DRI, pig-iron and ingot suppliers for installation-level embedded emissions, so precursors stop counting at default values.
+9. **Report.** Supplier emissions communication as JSON and CSV with an evidence trail, ready for an accredited verifier.
+10. **Hindi UI.** One-click switch of the main interface to Hindi.
 
 ## Run locally
 

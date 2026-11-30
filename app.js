@@ -199,6 +199,10 @@
     await sleep(250);
     trace("<b>Advisor agent</b> · ranking abatement levers by cost per tonne CO₂");
     await sleep(250);
+    trace("<b>Finance agent</b> · green-loan pack and India CCTS position");
+    await sleep(250);
+    trace("<b>Supplier agent</b> · drafting precursor data requests to DRI, pig-iron and ingot suppliers");
+    await sleep(250);
     trace("<b>Report agent</b> · drafting the supplier emissions communication", "ok");
     state = { items, meta, base, lv: {}, conf };
     LEVERS.forEach((L) => { if (L.needs.some((id) => items.some((i) => i.id === id))) state.lv[L.id] = L.def; });
