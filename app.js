@@ -2,7 +2,7 @@
   const CS = window.CS;
   const $ = (s) => document.querySelector(s);
   const fmt = (n, d = 0) => Number(n).toLocaleString("en-IN", { maximumFractionDigits: d, minimumFractionDigits: d });
-  const eur = (n) => "€" + fmt(Math.round(n));
+  const eur = (n) => "€" + Math.round(n).toLocaleString("en-GB");
   const crore = (inr) => "₹" + fmt(inr / 1e7, 2) + " Cr";
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -241,7 +241,7 @@
       ["Chargeable intensity", fmt(base.chargeable, 2) + " t/t", `EU default ${fmt(p.defaultValue, 2)} t/t`],
       ["Full carbon footprint", fmt(base.footprint, 2) + " t/t", `incl. ${fmt(base.indirect, 2)} t/t grid power`],
       ["CBAM cost 2030 with defaults", eur(def30), `${fmt(ex)} t to the EU`],
-      ["Saved by verified actuals, 2030", eur(def30 - act30), `${eur(def26 - act26)} already in 2026`],
+      ["Saved by verified actuals, 2030", eur(def30 - act30), `${eur(def26 - act26)} a year from 2026 onwards`],
     ].map(([a, b, c]) => `<div class="kpi-card"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join("");
     $("#heroSave").textContent = eur(def30 - act30);
     $("#heroInt").textContent = fmt(base.chargeable, 2);
@@ -261,7 +261,8 @@
     const top = [...base.items].sort((a, b) => b.qty * b.ef - a.qty * a.ef)[0];
     if (top) ins.push(`Largest single source: <b>${top.label}</b>, ${fmt((top.qty * top.ef) / (base.footprint * prod) * 100, 0)}% of the footprint. Start abatement there.`);
     if (!base.indirectCharged) ins.push("For steel and aluminium, CBAM charges direct and precursor emissions only. Grid power is still reported, and EU buyers ask for it for their Scope 3 targets.");
-    ins.push(`At €${CS.etsPrice}/t the obligation rises ${fmt(def30 / Math.max(def26, 1), 0)}x between 2026 and 2030 as free allocation is phased out. Price contracts with EU buyers now.`);
+    const act34 = payable(base.chargeable, p, 2034, ex);
+    ins.push(`Free allocation falls from 97.5% in 2026 to 51.5% in 2030 and zero in 2034. On verified actuals the bill moves from ${eur(act26)} (2026) to ${eur(act34)} (2034) at €${CS.etsPrice}/t. Lock CBAM cost-sharing clauses into EU contracts now.`);
     $("#insights").innerHTML = ins.map((s) => `<li>${s}</li>`).join("");
   }
 
