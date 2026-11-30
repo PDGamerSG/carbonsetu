@@ -185,7 +185,7 @@
     let answer = null;
     if (c) {
       try {
-        const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 15000);
+        const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 25000);
         const r = await fetch("/api/agent", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ task: "ask", question: q, context: c }), signal: ctrl.signal });
         clearTimeout(tm);
         if (r.ok) { const j = await r.json(); answer = j.answer; $("#askMode").textContent = "Claude"; }

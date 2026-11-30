@@ -198,23 +198,26 @@ text(s, 0.55, 4.6, 8.95, 0.6, [[("Market: ", {"bold": True, "color": SAFFRON}), 
 s = S[3]
 set_title(s, "Features offered by the solution")
 feats = [
-    ("Bill-to-data extraction", "LLM agent turns bills, invoices and registers into line items; rule engine fallback."),
+    ("Live agent network", "Ten agents orchestrated, each step visible in a live graph and trace."),
+    ("Claude bill extraction", "Reads bills, invoices and registers into line items; rule fallback offline."),
     ("Validation + confidence", "kWh/t, metallic yield and export checks, scored as data confidence."),
-    ("CBAM calculation engine", "Direct, precursor and indirect tCO₂e per tonne by CN code, with source trail."),
-    ("2026–2034 cost forecast", "Default values vs verified actuals vs plan, with price and pass-back sliders."),
-    ("Decarbonisation planner", "Six levers tailored to the plant: CO₂ abated, ₹ capex, opex change, payback."),
-    ("Green-loan pack", "Loan size, debt service, cover ratio and eligibility checks for banks and SIDBI."),
-    ("India CCTS readiness", "Intensity vs target, certificates to buy or Carbon Credit Certificates earned."),
-    ("Supplier data requests", "Letters asking DRI, pig-iron and ingot suppliers for actual emissions."),
-    ("Verifier-ready report, Hindi UI", "CBAM communication in JSON/CSV with evidence; interface in Hindi."),
+    ("CBAM calculation engine", "Direct, precursor and indirect tCO₂e/t by CN code with source trail."),
+    ("2026–2034 cost forecast", "Defaults vs actuals vs plan, with price and pass-back sliders."),
+    ("Decarbonisation planner", "Six plant-specific levers: CO₂ abated, ₹ capex, opex, payback."),
+    ("Green-loan pack + CCTS", "Loan, debt cover and eligibility; India carbon-credit position."),
+    ("Monte Carlo assurance", "1,000 runs over factor and data uncertainty; P5–P95 band."),
+    ("Digital carbon passport", "Report sealed with a SHA-256 fingerprint anyone can verify."),
+    ("Supplier data requests", "Letters asking DRI, pig-iron and ingot suppliers for actuals."),
+    ("Cluster intelligence", "36 plants, 6 clusters: €25M/yr avoidable, for associations and banks."),
+    ("Copilot chat, Hindi UI", "Claude answers from the plant's own numbers, English or Hinglish."),
 ]
 for i, (h, d) in enumerate(feats):
     col, row = i % 3, i // 3
-    x, y = 0.4 + col * 3.1, 1.45 + row * 1.27
-    box(s, x, y, 2.95, 1.17, fill=TINT)
-    badge(s, x + 0.12, y + 0.12, str(i + 1), fill=FOREST if i % 2 == 0 else LEAF, d=0.32, size=11)
-    text(s, x + 0.52, y + 0.1, 2.38, 0.36, h, size=11, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    text(s, x + 0.12, y + 0.5, 2.72, 0.65, d, size=9, color=INK)
+    x, y = 0.4 + col * 3.1, 1.42 + row * 0.96
+    box(s, x, y, 2.95, 0.88, fill=TINT)
+    badge(s, x + 0.1, y + 0.1, str(i + 1), fill=FOREST if i % 2 == 0 else LEAF, d=0.28, size=10)
+    text(s, x + 0.45, y + 0.07, 2.45, 0.32, h, size=10.5, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+    text(s, x + 0.1, y + 0.42, 2.78, 0.45, d, size=8.5, color=INK)
 
 # ---------------- Slide 5: process flow ----------------
 s = S[4]
@@ -245,9 +248,9 @@ for i, (h, d) in enumerate(users):
 # ---------------- Slide 6: wireframes ----------------
 s = S[5]
 set_title(s, "User journey in the working prototype")
-crop_pic(s, f"{SHOTS}/02-agents.png", 0.4, 1.5, 4.5, 2.81)
+crop_pic(s, f"{SHOTS}/09-network-live.png", 0.4, 1.5, 4.5, 2.81)
 crop_pic(s, f"{SHOTS}/04-planner.png", 5.1, 1.5, 4.5, 2.81)
-text(s, 0.4, 4.4, 4.5, 0.8, [[("1 · Ingest + agent trace. ", {"bold": True}), ("Load a sample factory or paste bills; each agent logs what it read, checked and computed.", {})]], size=10)
+text(s, 0.4, 4.4, 4.5, 0.8, [[("Live agent network. ", {"bold": True}), ("Ten agents light up as they read, check and compute; the trace logs every step.", {})]], size=10)
 text(s, 5.1, 4.4, 4.5, 0.8, [[("3 · Decarbonisation planner. ", {"bold": True}), ("Six levers; intensity −45%, 19,110 tCO₂ a year abated, payback under a year for the sample unit.", {})]], size=10)
 
 # ---------------- Slide 7: architecture ----------------
@@ -262,10 +265,10 @@ def layer(y, h, title, fill, items, item_fill=WHITE, tcolor=WHITE):
         x = 2.05 + i * (iw + 0.1)
         box(s, x, y + 0.1, iw, h - 0.2, fill=item_fill)
         text(s, x + 0.05, y + 0.1, iw - 0.1, h - 0.2, it, size=8.5, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-layer(1.45, 0.72, "Channels", FOREST, ["Web app (any browser)", "File upload: text, CSV, OCR output", "Planned: WhatsApp photos + Hindi voice notes"])
+layer(1.45, 0.72, "Channels", FOREST, ["Web app, Hindi UI", "Copilot chat (Claude)", "File upload: text, CSV, OCR", "Planned: WhatsApp + voice"])
 layer(2.25, 0.86, "Agent layer", LEAF, ["Intake", "Extraction\n(Claude API)", "Classify\n+ Validate", "Calculate", "Compliance\nforecast", "Advisor\n+ Finance", "Supplier\n+ Report"])
 layer(3.19, 0.72, "Knowledge", RGBColor(0x3E, 0x5C, 0x50), ["IPCC 2006 fuel factors", "CEA grid factor (India)", "EU CBAM method + CN params", "Indian tariffs and capex"])
-layer(3.99, 0.72, "Outputs", SAFFRON, ["CBAM communication (JSON/CSV)", "2026–2034 € forecast", "Costed plan + green-loan pack", "CCTS position, supplier letters"], tcolor=INK)
+layer(3.99, 0.72, "Outputs", SAFFRON, ["CBAM report + SHA-256 passport", "€ forecast + Monte Carlo band", "Costed plan + green-loan pack", "CCTS, supplier letters, cluster view"], tcolor=INK)
 text(s, 0.4, 4.8, 9.2, 0.42, "Hosting: Vercel (static front end + Node.js serverless function), custom domain. The LLM never produces a number on its own: it normalises documents, and the deterministic engine calculates.", size=9, color=MUTED)
 
 # ---------------- Slide 8: technologies ----------------
@@ -320,10 +323,10 @@ text(s, 6.35, 1.6, 3.1, 3.2, [
 # ---------------- Slide 10: snapshots ----------------
 s = S[9]
 set_title(s, "Snapshots of the prototype")
-crop_pic(s, f"{SHOTS}/03-emissions.png", 0.4, 1.45, 4.5, 2.81)
-crop_pic(s, f"{SHOTS}/06-finance.png", 5.1, 1.45, 4.5, 2.81)
-text(s, 0.4, 4.35, 4.5, 0.85, [[("2 · Embedded emissions & CBAM exposure. ", {"bold": True}), ("Source-line ledger, breakdown vs EU default, € forecast 2026–2034.", {})]], size=10)
-text(s, 5.1, 4.35, 4.5, 0.85, [[("4 · Green finance & India CCTS. ", {"bold": True}), ("₹1.49 Cr green loan at 9.4x debt cover; 17,471 carbon credits a year with the plan (illustrative prices).", {})]], size=10)
+crop_pic(s, f"{SHOTS}/10-assurance.png", 0.4, 1.45, 4.5, 2.81)
+crop_pic(s, f"{SHOTS}/11-cluster.png", 5.1, 1.45, 4.5, 2.81)
+text(s, 0.4, 4.35, 4.5, 0.85, [[("Assurance & carbon passport. ", {"bold": True}), ("1,000 Monte Carlo runs: 0.52–0.91 t/t at 90%, still 62% under the EU default; SHA-256 sealed passport.", {})]], size=10)
+text(s, 5.1, 4.35, 4.5, 0.85, [[("Cluster intelligence. ", {"bold": True}), ("36 plants in 6 clusters: 3.05 lakh t to the EU, €25.1M a year of CBAM cost avoidable with verified data.", {})]], size=10)
 
 # ---------------- Slide 11: performance ----------------
 s = S[10]
@@ -349,7 +352,7 @@ for r, row in enumerate(rows):
         f.color.rgb = WHITE if r == 0 else INK
         cell.fill.solid()
         cell.fill.fore_color.rgb = FOREST if r == 0 else WHITE
-stats = [("< 5 s", "bills to report, full 10-agent run in the browser"), ("100%", "of figures traceable to a source line and factor"), ("3 / 3", "sample plants pass validation checks (kWh/t, yield)"), ("~45 KB", "total app size; works on low-end devices")]
+stats = [("62%", "headroom to EU default even at P95 of 1,000 Monte Carlo runs"), ("100%", "of figures traceable to a source line and factor"), ("€25.1M", "avoidable CBAM cost a year across 36 simulated cluster plants"), ("~10 s", "bills to sealed report, 10 agents incl. Claude extraction")]
 for i, (big, small) in enumerate(stats):
     x = 0.4 + i * 2.32
     box(s, x, 3.2, 2.2, 1.2, fill=TINT)
