@@ -18,6 +18,27 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return res.status(501).json({ error: "LLM extractor not configured" });
+  if (req.body && req.body.task === "ask") {
+    const q = String(req.body.question || "").slice(0, 600);
+    const ctx = JSON.stringify(req.body.context || {}).slice(0, 8000);
+    try {
+      const r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify({
+          model: process.env.CS_MODEL || "claude-sonnet-5-5",
+          max_tokens: 400,
+          system: "You are CarbonSetu, a CBAM and decarbonisation advisor for an Indian MSME exporter. Answer in under 120 words, plainly, using only the plant data in the context JSON for numbers (EUR for CBAM, INR for capex). If the user writes Hindi or Hinglish, answer in simple Hinglish. Never invent figures that are not in the context.",
+          messages: [{ role: "user", content: `Plant data: ${ctx}\n\nQuestion: ${q}` }],
+        }),
+      });
+      if (!r.ok) return res.status(502).json({ error: "upstream " + r.status });
+      const j = await r.json();
+      return res.status(200).json({ answer: (j.content || []).map((c) => c.text || "").join("").trim() });
+    } catch (e) {
+      return res.status(502).json({ error: "ask failed" });
+    }
+  }
   const docs = String((req.body && req.body.docs) || "").slice(0, 60000);
   if (!docs) return res.status(400).json({ error: "docs required" });
   try {

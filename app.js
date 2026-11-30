@@ -151,6 +151,8 @@
   }
 
   function trace(msg, cls = "") {
+    const ag = msg.match(/<b>(\w+) agent<\/b>/);
+    if (ag) window.dispatchEvent(new CustomEvent("cs:agent", { detail: ag[1] }));
     const li = document.createElement("li");
     li.className = cls;
     li.innerHTML = msg;
@@ -163,6 +165,7 @@
     if (!text) { $("#trace").innerHTML = '<li class="warn">No documents. Load a sample or paste bills first.</li>'; return; }
     $("#trace").innerHTML = "";
     $("#run").disabled = true;
+    window.dispatchEvent(new CustomEvent("cs:start"));
     trace("<b>Intake agent</b> · splitting the upload into documents");
     await sleep(350);
     let parsed = parseDocs(text);
@@ -212,7 +215,8 @@
     renderReport();
     renderFinance();
     renderRequests();
-    ["#results", "#plan", "#finance", "#report"].forEach((s) => $(s).classList.remove("hidden"));
+    ["#results", "#plan", "#finance", "#assure", "#report"].forEach((s) => $(s).classList.remove("hidden"));
+    window.dispatchEvent(new CustomEvent("cs:run"));
     $("#run").disabled = false;
     $("#results").scrollIntoView({ behavior: "smooth" });
   }
@@ -284,6 +288,7 @@
       state.lv[e.target.dataset.id] = +e.target.value;
       $("#lvv-" + e.target.dataset.id).textContent = e.target.value + "%";
       renderPlan(); renderReport(); renderFinance();
+      window.dispatchEvent(new CustomEvent("cs:plan"));
     }));
   }
 
@@ -400,7 +405,7 @@
 
   // ---------- Hindi UI ----------
   const HI = {
-    nav1: "1 · दस्तावेज़", nav2: "2 · उत्सर्जन", nav3: "3 · डीकार्बनाइज़", nav5: "4 · वित्त", nav4: "5 · रिपोर्ट",
+    nav1: "1 · दस्तावेज़", nav2: "2 · उत्सर्जन", nav3: "3 · डीकार्बनाइज़", nav5: "4 · वित्त", nav4: "6 · रिपोर्ट",
     eyebrow: "EU CBAM का निश्चित चरण 1 जनवरी 2026 से लागू है",
     h1: "बिजली के बिल से सत्यापित CBAM रिपोर्ट तक, महीनों में नहीं, मिनटों में।",
     lede: "जो भारतीय स्टील, एल्युमिनियम और उर्वरक MSME अपने उत्सर्जन साबित नहीं कर पाते, उन पर EU के दंडात्मक डिफ़ॉल्ट मान लगते हैं। CarbonSetu के एजेंट फ़ैक्टरी के मौजूदा दस्तावेज़ पढ़ते हैं, EU पद्धति से उत्पाद-स्तर उत्सर्जन निकालते हैं, 2034 तक CBAM लागत का अनुमान लगाते हैं और उसे घटाने की सबसे सस्ती योजना बनाते हैं।",
@@ -452,5 +457,5 @@
   const b = compute(s.items, s.meta);
   $("#heroSave").textContent = eur(payable(b.product.defaultValue, b.product, 2030, s.meta.exportEU) - payable(b.chargeable, b.product, 2030, s.meta.exportEU));
   $("#heroInt").textContent = fmt(b.chargeable, 2);
-  window.__cs = { parseDocs, compute, payable };
+  window.__cs = { parseDocs, compute, payable, leverMoney, LEVERS, get state() { return state; } };
 })();

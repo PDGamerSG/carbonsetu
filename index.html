@@ -15,7 +15,7 @@
     <div><b>CarbonSetu</b><span>CBAM readiness copilot for Indian MSME exporters</span></div>
   </div>
   <nav>
-    <a href="#ingest" data-i18n="nav1">1 · Ingest</a><a href="#results" data-i18n="nav2">2 · Emissions</a><a href="#plan" data-i18n="nav3">3 · Decarbonise</a><a href="#finance" data-i18n="nav5">4 · Finance</a><a href="#report" data-i18n="nav4">5 · Report</a>
+    <a href="#ingest" data-i18n="nav1">1 · Ingest</a><a href="#results" data-i18n="nav2">2 · Emissions</a><a href="#plan" data-i18n="nav3">3 · Decarbonise</a><a href="#finance" data-i18n="nav5">4 · Finance</a><a href="#assure">5 · Assurance</a><a href="#report" data-i18n="nav4">6 · Report</a><a href="#cluster">Cluster</a>
     <button id="lang" class="lang" aria-label="Switch language">हिंदी</button>
   </nav>
 </header>
@@ -27,9 +27,13 @@
     <h1 data-i18n="h1">From electricity bills to a verified CBAM report in minutes, not months.</h1>
     <p class="lede" data-i18n="lede">Indian steel, aluminium and fertiliser MSMEs that cannot prove their embedded emissions get billed on the EU's punitive default values. CarbonSetu's agents read the documents a factory already has, compute product-level embedded emissions with the EU methodology, forecast the CBAM bill to 2034 and plan the cheapest way to cut it.</p>
   </div>
-  <div class="hero-card">
-    <div class="kpi"><b id="heroSave">—</b><span>annual CBAM cost avoided by switching from default values to verified actuals (sample unit)</span></div>
-    <div class="kpi"><b id="heroInt">—</b><span>tCO₂e per tonne of product, computed from bills</span></div>
+  <div class="hero-viz">
+    <svg id="agentGraph" viewBox="0 0 540 360" role="img" aria-label="CarbonSetu agent network"></svg>
+    <div class="hero-kpis">
+      <div class="kpi"><b id="heroSave">—</b><span>CBAM cost avoided per year, sample unit</span></div>
+      <div class="kpi"><b id="heroInt">—</b><span>tCO₂e/t from bills vs 2.40 EU default</span></div>
+      <div class="kpi"><b>10</b><span>cooperating agents, every number auditable</span></div>
+    </div>
   </div>
 </section>
 
@@ -114,9 +118,20 @@
   </div>
 </section>
 
+<section id="assure" class="panel hidden">
+  <div class="panel-head">
+    <h2>5 · Assurance &amp; digital carbon passport</h2>
+    <p>Monte Carlo over factor and activity-data uncertainty shows how robust the verified figure is. The report is sealed with a SHA-256 fingerprint any buyer or verifier can re-check.</p>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Uncertainty <small>1,000 Monte Carlo runs</small></h3><div id="mc"></div></div>
+    <div class="card"><h3>Digital carbon passport <small>tamper-evident</small></h3><div id="passport"></div></div>
+  </div>
+</section>
+
 <section id="report" class="panel hidden">
   <div class="panel-head">
-    <h2 data-i18n="s4">5 · CBAM emissions communication</h2>
+    <h2 data-i18n="s4">6 · CBAM emissions communication</h2>
     <p>Supplier-to-importer data package in the structure the EU CBAM Registry asks for. Hand it to your EU buyer or a verifier.</p>
   </div>
   <div class="card">
@@ -132,7 +147,26 @@
     <div id="requests"></div>
   </div>
 </section>
+<section id="cluster" class="panel">
+  <div class="panel-head">
+    <h2>Cluster intelligence <small class="pill">for industry associations, export councils and banks</small></h2>
+    <p>The same engine run across 36 MSME plants in six export clusters. Each bubble is a plant: position shows intensity and EU volume, size shows the CBAM cost that verified data would avoid.</p>
+  </div>
+  <div class="kpis" id="clusterKpis"></div>
+  <div class="two wide-left">
+    <div class="card"><div id="bubble"></div></div>
+    <div class="card"><h3>By cluster</h3><table class="tbl" id="clusterTbl"></table></div>
+  </div>
+</section>
 </main>
+
+<button id="askBtn" class="ask-btn" aria-label="Ask CarbonSetu">Ask CarbonSetu</button>
+<div id="askPanel" class="ask-panel" hidden>
+  <div class="ask-head"><b>CarbonSetu copilot</b><span id="askMode">advisor</span><button id="askClose" aria-label="Close">×</button></div>
+  <div id="askLog" class="ask-log"><div class="msg bot">Ask about your CBAM bill, biggest emission source, cheapest lever, green loan or India CCTS. Try: "Which lever should I do first?"</div></div>
+  <div class="ask-chips"><button>How much can we save?</button><button>Which lever first?</button><button>Can we get a green loan?</button></div>
+  <form id="askForm"><input id="askIn" placeholder="Ask in English or Hinglish…" autocomplete="off"><button class="primary">Send</button></form>
+</div>
 
 <footer>
   <p>CarbonSetu prototype · Build 2036. Emission factors: IPCC 2006 defaults, CEA CO₂ baseline database (Indian grid), EU CBAM methodology (Implementing Regulation (EU) 2023/1773). Default values and benchmarks shown are illustrative and configurable; verify against the latest EU publications before filing.</p>
@@ -140,5 +174,6 @@
 
 <script src="factors.js"></script>
 <script src="app.js"></script>
+<script src="pro.js"></script>
 </body>
 </html>
