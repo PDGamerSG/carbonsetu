@@ -237,7 +237,7 @@ users = [
     ("MSME owner", "Uploads documents, sees the CBAM gap in €, picks levers that pay back fastest."),
     ("EU importer", "Receives verified actuals instead of default values; pays fewer CBAM certificates."),
     ("Accredited verifier", "Audits every figure against its evidence line; less time per site visit."),
-    ("Bank / SIDBI", "Uses the costed plan to underwrite green capex loans for the cluster."),
+    ("Bank / association", "Uses the green-loan pack and cluster view to lend and plan across a whole cluster."),
 ]
 for i, (h, d) in enumerate(users):
     x = 0.4 + i * 2.32
@@ -275,12 +275,12 @@ text(s, 0.4, 4.8, 9.2, 0.42, "Hosting: Vercel (static front end + Node.js server
 s = S[7]
 set_title(s, "Technologies used in the solution")
 tech = [
-    ("Front end", "HTML5, CSS, vanilla JavaScript, hand-built SVG charts. No build step, page loads in under a second."),
-    ("Back end", "Vercel serverless function in Node.js (ES modules) for the extraction agent."),
-    ("AI", "Anthropic Claude via the Messages API for document understanding into a fixed JSON schema; rule-based parser as fallback."),
-    ("Calculation engine", "Deterministic JavaScript engine: EU CBAM method, CN-code parameters, free-allocation phase-out 2026–2034."),
-    ("Data", "IPCC 2006 emission factors, CEA CO₂ baseline database, Regulation (EU) 2023/956 and 2023/1773."),
-    ("DevOps", "GitHub, Vercel CI/CD, Namecheap DNS, Node test runner for the engine."),
+    ("Front end", "HTML5, CSS, vanilla JavaScript; hand-built SVG for the live agent network, charts and cluster map; Web Crypto SHA-256 for the passport."),
+    ("Back end", "Vercel serverless function in Node.js (ES modules): one endpoint for extraction, one task for the copilot."),
+    ("AI", "Anthropic Claude via the Messages API: bill extraction into a fixed schema and a copilot grounded in the plant's own numbers."),
+    ("Calculation engine", "Deterministic JavaScript: CBAM method by CN code, 2026–2034 phase-out, levers, green-loan, CCTS and 1,000-run Monte Carlo."),
+    ("Data", "IPCC 2006 emission factors, CEA CO₂ baseline database, Regulation (EU) 2023/956 and Implementing Regulation 2023/1773."),
+    ("DevOps", "GitHub, Vercel CI/CD, Namecheap DNS custom domain, Node test for the engine, browser end-to-end checks."),
 ]
 for i, (h, d) in enumerate(tech):
     col, row = i % 2, i // 2
@@ -396,7 +396,7 @@ set_title(s, "Fit with BUILD 2036")
 fit = [("Climate & Clean Energy", "Cuts real tonnes: 19,110 tCO₂ a year at one sample plant, by making the cheapest abatement visible and financeable."),
        ("Manufacturing Renaissance", "Keeps Indian MSME metal exports competitive in the EU as CBAM reaches full cost by 2034."),
        ("Rise of New India", "Built for Tier-2 industrial clusters, Indian data, ₹ costs and India's CCTS; Hindi interface today, Indic voice next."),
-       ("Applied AI & agents", "Ten cooperating agents, with an LLM where language is messy and a deterministic engine where money is at stake.")]
+       ("Applied AI & agents", "Ten cooperating agents plus a Claude copilot: an LLM where language is messy, a deterministic engine where money is at stake.")]
 for i, (h, d) in enumerate(fit):
     col, row = i % 2, i // 2
     x, y = 0.4 + col * 4.65, 1.48 + row * 1.42
