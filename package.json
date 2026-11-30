@@ -1,0 +1,8 @@
+{
+  "name": "carbonsetu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agentic CBAM readiness and decarbonisation copilot for Indian MSME exporters",
+  "scripts": { "test": "node test/engine.test.mjs" }
+}
