@@ -159,7 +159,7 @@ text(s, 0.4, 1.9, 4.95, 2.2, [
     "CarbonSetu is a ten-agent copilot that reads the documents an MSME already has (power bills, fuel invoices, production registers), computes product-level embedded emissions with the EU method, forecasts the CBAM bill to 2034, plans the cheapest cuts, turns them into a bankable green-loan pack and writes a verifier-ready report.",
 ], size=11, spacing=6)
 pic(s, f"{SHOTS}/01-hero.png", 5.55, 1.45, w=4.05)
-for i, (big, small) in enumerate([("71%", "lower CBAM obligation than EU default (Ludhiana billets unit)"), ("€1.15M", "CBAM cost avoided per year for one 30,000 t/yr MSME"), ("< 5 s", "from raw bills to a CBAM emissions communication")]):
+for i, (big, small) in enumerate([("71%", "lower CBAM obligation than EU default (Ludhiana billets unit)"), ("€1.15M", "CBAM cost avoided per year for one 30,000 t/yr MSME"), ("~10 s", "from raw bills to a sealed CBAM report, 10 agents")]):
     x = 0.4 + i * 3.08
     box(s, x, 4.22, 2.92, 0.98, fill=TINT)
     text(s, x + 0.12, 4.26, 2.7, 0.42, big, size=20, bold=True, color=FOREST)
